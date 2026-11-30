@@ -826,6 +826,7 @@ Storybook  Jest + RTL /   Cypress E2E
 ---
 
 # Referências
+- Vídeo storyBokk : https://www.youtube.com/watch?v=VmPbKj3uekE&pp=ygUPc3Rvcnlib29rIHJlYWN0
 
 - Cypress — documentação oficial: https://docs.cypress.io/
 - Cypress — Component Testing: https://docs.cypress.io/app/component-testing/get-started
@@ -834,4 +835,3 @@ Storybook  Jest + RTL /   Cypress E2E
 - Storybook — Interaction Testing: https://storybook.js.org/docs/writing-tests/interaction-testing
 - Chromatic (testes visuais): https://www.chromatic.com/
 - MSW Storybook Addon: https://storybook.js.org/addons/msw-storybook-addon
-- Vídeo storyBokk : https://www.youtube.com/watch?v=VmPbKj3uekE&pp=ygUPc3Rvcnlib29rIHJlYWN0
