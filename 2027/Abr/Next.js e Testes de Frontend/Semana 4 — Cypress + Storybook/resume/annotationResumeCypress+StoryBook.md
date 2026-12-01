@@ -829,6 +829,7 @@ Storybook  Jest + RTL /   Cypress E2E
 - Vídeo storyBokk : https://www.youtube.com/watch?v=VmPbKj3uekE&pp=ygUPc3Rvcnlib29rIHJlYWN0
 
 - Cypress — documentação oficial: https://docs.cypress.io/
+
 - Cypress — Component Testing: https://docs.cypress.io/app/component-testing/get-started
 - Cypress — Best Practices: https://docs.cypress.io/app/core-concepts/best-practices
 - Storybook — documentação oficial: https://storybook.js.org/docs
