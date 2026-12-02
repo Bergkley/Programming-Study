@@ -831,6 +831,7 @@ Storybook  Jest + RTL /   Cypress E2E
 - Cypress — documentação oficial: https://docs.cypress.io/
 
 - Cypress — Component Testing: https://docs.cypress.io/app/component-testing/get-started
+
 - Cypress — Best Practices: https://docs.cypress.io/app/core-concepts/best-practices
 - Storybook — documentação oficial: https://storybook.js.org/docs
 - Storybook — Interaction Testing: https://storybook.js.org/docs/writing-tests/interaction-testing
