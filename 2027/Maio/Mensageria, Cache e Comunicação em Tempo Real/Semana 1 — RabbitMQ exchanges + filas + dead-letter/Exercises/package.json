@@ -1,0 +1,21 @@
+{
+  "name": "rabbitmq-laboratorio-didatico",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Laboratório simples de exchanges, filas, bindings, ack/nack e dead-letter no RabbitMQ",
+  "type": "module",
+  "scripts": {
+    "setup": "node src/configurar.js",
+    "publicar": "node src/publicar.js",
+    "consumir": "node src/consumir-pedidos.js",
+    "auditar": "node src/auditar-eventos.js",
+    "dlq": "node src/ler-dlq.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.9"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
