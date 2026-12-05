@@ -1,0 +1,26 @@
+{
+  "name": "kafka-laboratorio-didatico",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Laboratório de tópicos, partições, offsets e consumer groups no Apache Kafka",
+  "type": "module",
+  "scripts": {
+    "setup": "node src/configurar.js",
+    "publicar": "node src/publicar.js",
+    "publicar:lote": "node src/publicar-lote.js",
+    "consumir": "node src/consumir.js",
+    "auditar": "node src/consumir.js auditoria-pedidos",
+    "status": "node src/inspecionar.js",
+    "reprocessar": "node src/reprocessar.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@confluentinc/kafka-javascript": "^1.11.0"
+  },
+  "overrides": {
+    "tar": "8.0.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
