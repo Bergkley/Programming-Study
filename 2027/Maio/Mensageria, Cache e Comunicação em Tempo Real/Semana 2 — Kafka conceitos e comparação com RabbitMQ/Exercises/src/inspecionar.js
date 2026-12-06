@@ -12,7 +12,6 @@ try {
   const metadata = await admin.fetchTopicMetadata({ topics: [TOPICO_PEDIDOS] });
   const offsetsFinais = await admin.fetchTopicOffsets(TOPICO_PEDIDOS);
   const grupos = await admin.listGroups();
-  // KafkaJS retorna { topics }, enquanto o cliente Confluent retorna o array diretamente.
   const topic = Array.isArray(metadata) ? metadata[0] : metadata.topics[0];
 
   console.log(`Tópico: ${TOPICO_PEDIDOS}`);
