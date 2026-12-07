@@ -1,0 +1,203 @@
+{
+  "info": {
+    "_postman_id": "06a76ac6-8ac5-4dc3-b4ed-redis-semana-3",
+    "name": "Redis Semana 3 - TTL, Cache e PubSub",
+    "description": "Requisições do laboratório didático de Redis com Express.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Informações da API",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/",
+        "description": "Mostra as rotas disponíveis na API."
+      },
+      "response": []
+    },
+    {
+      "name": "TTL - Sessões",
+      "item": [
+        {
+          "name": "1. Criar sessão com TTL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Estudante\",\n  \"ttlSegundos\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/sessoes/1",
+            "description": "Cria a chave estudo:sessao:1 com expiração de 30 segundos."
+          },
+          "response": []
+        },
+        {
+          "name": "2. Consultar sessão e TTL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/sessoes/1",
+            "description": "Consulta a sessão e mostra quantos segundos ainda restam."
+          },
+          "response": []
+        },
+        {
+          "name": "3. Renovar TTL",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ttlSegundos\": 60\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/sessoes/1/ttl",
+            "description": "Renova a expiração da sessão para 60 segundos."
+          },
+          "response": []
+        },
+        {
+          "name": "4. Remover sessão",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/sessoes/1",
+            "description": "Remove manualmente a sessão do Redis."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cache e Invalidação",
+      "item": [
+        {
+          "name": "1. Buscar produto - MISS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/produtos/1",
+            "description": "A primeira busca consulta a fonte de dados e preenche o cache."
+          },
+          "response": []
+        },
+        {
+          "name": "2. Buscar produto - HIT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/produtos/1",
+            "description": "A segunda busca encontra o produto no cache."
+          },
+          "response": []
+        },
+        {
+          "name": "3. Atualizar e invalidar cache",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Teclado Mecânico\",\n  \"preco\": 180\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/produtos/1",
+            "description": "Atualiza a fonte simulada e executa DEL na chave do cache."
+          },
+          "response": []
+        },
+        {
+          "name": "4. Buscar depois da invalidação",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/produtos/1",
+            "description": "A busca volta à fonte e recria o cache com os dados atualizados."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PubSub e Tempo Real",
+      "item": [
+        {
+          "name": "1. Acompanhar eventos SSE",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/event-stream"
+              }
+            ],
+            "url": "{{baseUrl}}/eventos",
+            "description": "Mantém uma conexão HTTP aberta para receber notificações em tempo real."
+          },
+          "response": []
+        },
+        {
+          "name": "2. Publicar notificação",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"texto\": \"Pedido 42 foi aprovado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/notificacoes",
+            "description": "Publica uma mensagem no canal Redis estudo:notificacoes."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

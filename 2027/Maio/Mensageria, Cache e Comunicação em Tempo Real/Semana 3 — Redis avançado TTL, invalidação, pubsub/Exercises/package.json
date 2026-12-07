@@ -1,0 +1,27 @@
+{
+  "name": "redis-laboratorio-didatico",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Laboratório didático de Redis com TTL, cache-aside, invalidação e Pub/Sub",
+  "type": "module",
+  "scripts": {
+    "api": "node src/api.js",
+    "ttl:criar": "node src/ttl.js criar",
+    "ttl:ver": "node src/ttl.js ver",
+    "ttl:renovar": "node src/ttl.js renovar",
+    "ttl:persistir": "node src/ttl.js persistir",
+    "cache": "node src/cache-aside.js",
+    "assinar": "node src/assinar.js",
+    "publicar": "node src/publicar.js",
+    "status": "node src/status.js",
+    "limpar": "node src/limpar.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "redis": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
