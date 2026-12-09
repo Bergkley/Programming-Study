@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório Socket.IO</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main class="pagina">
+      <header class="cabecalho">
+        <div>
+          <p class="rotulo">Semana 4</p>
+          <h1>WebSocket + Socket.IO</h1>
+          <p>Abra esta página em duas abas para observar mensagens, salas e presença em tempo real.</p>
+        </div>
+        <div class="estado">
+          <span id="indicador" class="indicador desconectado"></span>
+          <span id="texto-estado">Desconectado</span>
+        </div>
+      </header>
+
+      <section id="entrada" class="cartao entrada">
+        <div>
+          <p class="rotulo">Passo 1</p>
+          <h2>Entrar em uma sala</h2>
+          <p>Cada aba do navegador representa um cliente Socket.IO diferente.</p>
+        </div>
+        <form id="form-entrada">
+          <label>
+            Seu nome
+            <input id="nome" maxlength="24" value="Ana" required>
+          </label>
+          <label>
+            Sala
+            <input id="sala" maxlength="24" value="geral" required>
+          </label>
+          <button type="submit">Conectar e entrar</button>
+        </form>
+        <p id="erro-entrada" class="erro"></p>
+      </section>
+
+      <section id="laboratorio" class="grade oculto">
+        <div class="cartao chat">
+          <div class="topo-chat">
+            <div>
+              <p class="rotulo">Sala atual</p>
+              <h2 id="nome-sala">—</h2>
+            </div>
+            <button id="desconectar" class="secundario" type="button">Desconectar</button>
+          </div>
+
+          <ol id="mensagens" class="mensagens"></ol>
+          <p id="digitando" class="digitando"></p>
+
+          <form id="form-mensagem" class="form-mensagem">
+            <input id="mensagem" maxlength="300" autocomplete="off" placeholder="Digite uma mensagem" required>
+            <button type="submit">Enviar</button>
+          </form>
+        </div>
+
+        <aside class="coluna-lateral">
+          <section class="cartao">
+            <p class="rotulo">Conexão</p>
+            <dl class="detalhes">
+              <div><dt>Usuário</dt><dd id="usuario-atual">—</dd></div>
+              <div><dt>Socket ID</dt><dd id="socket-id">—</dd></div>
+              <div><dt>Transporte</dt><dd id="transporte">—</dd></div>
+            </dl>
+          </section>
+
+          <section class="cartao">
+            <p class="rotulo">Participantes</p>
+            <ul id="usuarios" class="usuarios"></ul>
+          </section>
+
+        </aside>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
+
