@@ -62,6 +62,7 @@ Servidor envia imediatamente
             |
             v
 Cliente atualiza a interface
+
 ```
 
 Uma arquitetura em tempo real normalmente precisa responder a perguntas como:
