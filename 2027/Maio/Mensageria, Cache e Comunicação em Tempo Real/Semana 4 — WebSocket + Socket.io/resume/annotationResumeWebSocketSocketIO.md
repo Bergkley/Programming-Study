@@ -65,6 +65,7 @@ Cliente atualiza a interface
 
 ```
 
+
 Uma arquitetura em tempo real normalmente precisa responder a perguntas como:
 
 - Quem está conectado?
