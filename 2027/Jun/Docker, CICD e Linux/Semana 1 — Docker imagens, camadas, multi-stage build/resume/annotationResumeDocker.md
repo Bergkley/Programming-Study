@@ -723,4 +723,5 @@ camadas    + base        USER não-root,
 - Build cache: https://docs.docker.com/build/cache/
 - Boas práticas de build: https://docs.docker.com/build/building/best-practices/
 - Next.js — Docker deployment: https://nextjs.org/docs/app/getting-started/deploying#docker
+
 - Vídeo : https://www.youtube.com/watch?v=DdoncfOdru8
