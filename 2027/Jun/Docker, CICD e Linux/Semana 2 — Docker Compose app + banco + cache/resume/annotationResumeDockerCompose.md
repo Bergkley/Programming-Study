@@ -694,3 +694,4 @@ compose.yaml  rede interna   volumes +
 - Imagem oficial do PostgreSQL: https://hub.docker.com/_/postgres
 - Imagem oficial do Redis: https://hub.docker.com/_/redis
 - Redis — padrão cache-aside e TTL: https://redis.io/docs/latest/develop/use/client-side-caching/
+- vídeo : https://www.youtube.com/watch?v=D_ha0g9yS2E
