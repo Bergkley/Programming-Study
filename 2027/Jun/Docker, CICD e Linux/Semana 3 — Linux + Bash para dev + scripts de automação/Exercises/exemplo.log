@@ -1,0 +1,6 @@
+09:00 INFO Servidor iniciado na porta 3000
+09:01 INFO GET /products/1 200
+09:02 ERRO Redis indisponível
+09:03 AVISO Tentando reconectar ao Redis
+09:04 INFO Redis conectado
+09:05 ERRO GET /products/99 404
